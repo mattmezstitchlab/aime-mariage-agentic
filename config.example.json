@@ -1,0 +1,10 @@
+{
+  "storageKey": "aime-mariage-v2",
+  "archiveVersion": 2,
+  "generative": {
+    "enabled": false,
+    "note": "Aucun secret dans le dépôt. Une clé XAI_API_KEY peut être injectée par la plateforme, uniquement côté serveur. Sans elle, les propositions restent déterministes.",
+    "model": "grok-4.5",
+    "consent": "case explicite, un envoi par clic, pas d’appel au chargement"
+  }
+}

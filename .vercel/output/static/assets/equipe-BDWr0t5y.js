@@ -1,0 +1,1 @@
+import{t as e}from"./Frame-DPOp9xYY.js";import{o as t}from"./index-DGyqdG30.js";var n=t(),r=()=>(0,n.jsx)(e,{view:`equipe`});export{r as component};
