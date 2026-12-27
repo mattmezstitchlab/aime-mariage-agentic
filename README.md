@@ -36,7 +36,15 @@ La mémoire du navigateur s’appelle `aime-mariage-v2`. Il n’y a pas de base 
 
 Les photos de la galerie sont des visuels d’inspiration (Beaumier, French Wedding Style, French Wedding Venues). Elles ne montrent pas un domaine réel nommé dans le scénario. Les remplacer avant une publication publique.
 
-## Documentation
+## Agence
+
+L’accessibilité se règle sans dossier médical, depuis Adapter. La page Accessibilité sépare une phrase choisie, un silence, et un acte. Le scénario du gîte ne calcule aucune part.
+
+La vie civile est un dossier préparatoire sur `/vie-civile`. Les fiches Service-Public relues le 27 décembre 2026 sont F930 (28 octobre 2026), F835 (27 avril 2026) et F948 (27 janvier 2026). Une fiche de plus de dix-huit mois suspend la conclusion. Mairie, notaire et avocat ne sont pas connectés. Une note privée ne va pas au conjoint, au président, ni au journal partagé. Une contrainte refuse la médiation, sans l’écrire dans la flotte commune.
+
+Prestataires et Finances montrent des profils fictifs, l’offre du fondateur identifiée comme telle, des échéanciers en centimes et un journal séparant les fonds des prestataires du chiffre d’affaires de la structure. Le sélecteur de rôle est une démonstration : il n’authentifie pas. Un encaissement réel est refusé. Un webhook peut être simulé, une seconde fois il est ignoré.
+
+Aucun paiement, aucune déclaration, aucun e-mail. Les charges sociales ne sont pas calculées. Le module de dons ne délivre pas de reçu fiscal.
 
 - [architecture.md](architecture.md) — moteur, graphe, flotte, dépendances
 - [requirements.md](requirements.md) — périmètre et limites

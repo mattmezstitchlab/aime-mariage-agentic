@@ -1,4 +1,5 @@
 import type { Library, Wedding } from "./types.ts";
+import { CATALOG, missionFromProvider, templateParts } from "./fleet.ts";
 
 export const DEMO_ID = "demo-camille-gabriel";
 
@@ -51,9 +52,9 @@ export function demoWedding(): Wedding {
     tables: Array.from({ length: 12 }, (_, i) => ({ id: `tb${i + 1}`, name: `Table ${i + 1}`, seats: 10 })),
     vendors: [
       { id: "v1", name: "Domaine des Tilleuls", role: "Lieu", status: "confirmé", cost: 6800, from: "14:00", until: "01:00", critical: true },
-      { id: "v2", name: "Atelier des saisons", role: "Traiteur", status: "option", cost: 9200, from: "17:30", until: "23:30", critical: true },
+      { id: "v2", name: "Atelier des saisons", role: "Traiteur", status: "option", cost: 9200, from: "17:30", until: "23:30", critical: true, suggestion: { by: "flotte", pitch: "Option encore ouverte. Le planning demande un oui ou un non avant de figer le menu.", reply: "en attente" } },
       { id: "v3", name: "Studio Lina", role: "Photo", status: "confirmé", cost: 2400, from: "15:00", until: "23:00", critical: false },
-      { id: "v4", name: "À choisir", role: "Fleurs", status: "manquant", cost: 1800, from: "10:00", until: "15:00", critical: false },
+      { id: "v4", name: "À choisir", role: "Fleurs", status: "manquant", cost: 1800, from: "10:00", until: "15:00", critical: false, suggestion: { by: "flotte", pitch: "Aucun fleuriste saisi. Nom proposé localement, à confirmer seulement après un vrai échange.", proposedName: "Atelier Branche", reply: "en attente" } },
       { id: "v5", name: "Orchestre léger", role: "Musique", status: "confirmé", cost: 1350, from: "19:00", until: "00:30", critical: false },
     ],
     contracts: [
@@ -87,9 +88,43 @@ export function demoWedding(): Wedding {
       { id: "b8", time: "23:40", title: "Dessert de nuit", track: "logistique", owner: "Traiteur" },
     ],
     creations: [],
+    roles: [
+      { id: "presidence", holder: "Camille & Gabriel" },
+      { id: "secretariat", holder: "" },
+      { id: "tresorerie", holder: "Camille" },
+      { id: "coordination", holder: "Gabriel" },
+      { id: "invites", holder: "Camille" },
+      { id: "ceremonie", holder: "Gabriel" },
+      { id: "reception", holder: "" },
+      { id: "tables", holder: "" },
+      { id: "decoration", holder: "" },
+      { id: "musique", holder: "Gabriel" },
+      { id: "communication", holder: "" },
+      { id: "logistique", holder: "" },
+      { id: "souvenirs", holder: "Camille" },
+      { id: "imprevus", holder: "Camille" },
+      { id: "contrats", holder: "" },
+      { id: "cagnotte", holder: "" },
+    ],
     journal: [],
     calcLog: [],
     lastEffect: null,
+    agency: {
+      halted: false,
+      appliedKeys: [],
+      reminded: [],
+      dispute: false,
+      solidarityFiscal: false,
+      missions: [CATALOG.find((item) => item.id === "p-saisons"), CATALOG.find((item) => item.id === "p-silence"), CATALOG.find((item) => item.id === "p-mez")].flatMap((provider, index) => {
+        if (!provider) return [];
+        const built = missionFromProvider(provider, { id: DEMO_ID, dateISO: "2027-09-19", place: "Domaine des Tilleuls · Provence" }, templateParts(index === 0 ? "p30" : "p50"), "2026-12-01T00:00:00.000Z");
+        if ("error" in built) return [];
+        if (provider.id === "p-saisons") {
+          return [{ ...built, state: "consultee" as const, history: [...built.history, { at: "2026-12-02T00:00:00.000Z", state: "consultee" as const, note: "Ouverte au prestataire de démonstration. Rien n’a été envoyé." }] }];
+        }
+        return [built];
+      }),
+    },
   };
 }
 

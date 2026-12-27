@@ -10,16 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccessibiliteInclusionRouteImport } from './routes/accessibilite-inclusion'
 import { Route as BudgetRouteImport } from './routes/budget'
 import { Route as CadranRouteImport } from './routes/cadran'
+import { Route as ConfianceRouteImport } from './routes/confiance'
 import { Route as DecisionsRouteImport } from './routes/decisions'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as EquipeRouteImport } from './routes/equipe'
+import { Route as FinancesRouteImport } from './routes/finances'
+import { Route as ManifesteRouteImport } from './routes/manifeste'
 import { Route as MemoireRouteImport } from './routes/memoire'
 import { Route as OrganisationRouteImport } from './routes/organisation'
+import { Route as PacteRouteImport } from './routes/pacte'
+import { Route as PrestatairesRouteImport } from './routes/prestataires'
+import { Route as VieCivileRouteImport } from './routes/vie-civile'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessibiliteInclusionRoute = AccessibiliteInclusionRouteImport.update({
+  id: '/accessibilite-inclusion',
+  path: '/accessibilite-inclusion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BudgetRoute = BudgetRouteImport.update({
@@ -32,14 +45,34 @@ const CadranRoute = CadranRouteImport.update({
   path: '/cadran',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfianceRoute = ConfianceRouteImport.update({
+  id: '/confiance',
+  path: '/confiance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DecisionsRoute = DecisionsRouteImport.update({
   id: '/decisions',
   path: '/decisions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EquipeRoute = EquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancesRoute = FinancesRouteImport.update({
+  id: '/finances',
+  path: '/finances',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManifesteRoute = ManifesteRouteImport.update({
+  id: '/manifeste',
+  path: '/manifeste',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MemoireRoute = MemoireRouteImport.update({
@@ -52,73 +85,144 @@ const OrganisationRoute = OrganisationRouteImport.update({
   path: '/organisation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PacteRoute = PacteRouteImport.update({
+  id: '/pacte',
+  path: '/pacte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrestatairesRoute = PrestatairesRouteImport.update({
+  id: '/prestataires',
+  path: '/prestataires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VieCivileRoute = VieCivileRouteImport.update({
+  id: '/vie-civile',
+  path: '/vie-civile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accessibilite-inclusion': typeof AccessibiliteInclusionRoute
   '/budget': typeof BudgetRoute
   '/cadran': typeof CadranRoute
+  '/confiance': typeof ConfianceRoute
   '/decisions': typeof DecisionsRoute
+  '/design-system': typeof DesignSystemRoute
   '/equipe': typeof EquipeRoute
+  '/finances': typeof FinancesRoute
+  '/manifeste': typeof ManifesteRoute
   '/memoire': typeof MemoireRoute
   '/organisation': typeof OrganisationRoute
+  '/pacte': typeof PacteRoute
+  '/prestataires': typeof PrestatairesRoute
+  '/vie-civile': typeof VieCivileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accessibilite-inclusion': typeof AccessibiliteInclusionRoute
   '/budget': typeof BudgetRoute
   '/cadran': typeof CadranRoute
+  '/confiance': typeof ConfianceRoute
   '/decisions': typeof DecisionsRoute
+  '/design-system': typeof DesignSystemRoute
   '/equipe': typeof EquipeRoute
+  '/finances': typeof FinancesRoute
+  '/manifeste': typeof ManifesteRoute
   '/memoire': typeof MemoireRoute
   '/organisation': typeof OrganisationRoute
+  '/pacte': typeof PacteRoute
+  '/prestataires': typeof PrestatairesRoute
+  '/vie-civile': typeof VieCivileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/accessibilite-inclusion': typeof AccessibiliteInclusionRoute
   '/budget': typeof BudgetRoute
   '/cadran': typeof CadranRoute
+  '/confiance': typeof ConfianceRoute
   '/decisions': typeof DecisionsRoute
+  '/design-system': typeof DesignSystemRoute
   '/equipe': typeof EquipeRoute
+  '/finances': typeof FinancesRoute
+  '/manifeste': typeof ManifesteRoute
   '/memoire': typeof MemoireRoute
   '/organisation': typeof OrganisationRoute
+  '/pacte': typeof PacteRoute
+  '/prestataires': typeof PrestatairesRoute
+  '/vie-civile': typeof VieCivileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/accessibilite-inclusion'
     | '/budget'
     | '/cadran'
+    | '/confiance'
     | '/decisions'
+    | '/design-system'
     | '/equipe'
+    | '/finances'
+    | '/manifeste'
     | '/memoire'
     | '/organisation'
+    | '/pacte'
+    | '/prestataires'
+    | '/vie-civile'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/accessibilite-inclusion'
     | '/budget'
     | '/cadran'
+    | '/confiance'
     | '/decisions'
+    | '/design-system'
     | '/equipe'
+    | '/finances'
+    | '/manifeste'
     | '/memoire'
     | '/organisation'
+    | '/pacte'
+    | '/prestataires'
+    | '/vie-civile'
   id:
     | '__root__'
     | '/'
+    | '/accessibilite-inclusion'
     | '/budget'
     | '/cadran'
+    | '/confiance'
     | '/decisions'
+    | '/design-system'
     | '/equipe'
+    | '/finances'
+    | '/manifeste'
     | '/memoire'
     | '/organisation'
+    | '/pacte'
+    | '/prestataires'
+    | '/vie-civile'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccessibiliteInclusionRoute: typeof AccessibiliteInclusionRoute
   BudgetRoute: typeof BudgetRoute
   CadranRoute: typeof CadranRoute
+  ConfianceRoute: typeof ConfianceRoute
   DecisionsRoute: typeof DecisionsRoute
+  DesignSystemRoute: typeof DesignSystemRoute
   EquipeRoute: typeof EquipeRoute
+  FinancesRoute: typeof FinancesRoute
+  ManifesteRoute: typeof ManifesteRoute
   MemoireRoute: typeof MemoireRoute
   OrganisationRoute: typeof OrganisationRoute
+  PacteRoute: typeof PacteRoute
+  PrestatairesRoute: typeof PrestatairesRoute
+  VieCivileRoute: typeof VieCivileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -128,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessibilite-inclusion': {
+      id: '/accessibilite-inclusion'
+      path: '/accessibilite-inclusion'
+      fullPath: '/accessibilite-inclusion'
+      preLoaderRoute: typeof AccessibiliteInclusionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/budget': {
@@ -144,6 +255,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CadranRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/confiance': {
+      id: '/confiance'
+      path: '/confiance'
+      fullPath: '/confiance'
+      preLoaderRoute: typeof ConfianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/decisions': {
       id: '/decisions'
       path: '/decisions'
@@ -151,11 +269,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DecisionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/equipe': {
       id: '/equipe'
       path: '/equipe'
       fullPath: '/equipe'
       preLoaderRoute: typeof EquipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finances': {
+      id: '/finances'
+      path: '/finances'
+      fullPath: '/finances'
+      preLoaderRoute: typeof FinancesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manifeste': {
+      id: '/manifeste'
+      path: '/manifeste'
+      fullPath: '/manifeste'
+      preLoaderRoute: typeof ManifesteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/memoire': {
@@ -172,17 +311,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrganisationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pacte': {
+      id: '/pacte'
+      path: '/pacte'
+      fullPath: '/pacte'
+      preLoaderRoute: typeof PacteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prestataires': {
+      id: '/prestataires'
+      path: '/prestataires'
+      fullPath: '/prestataires'
+      preLoaderRoute: typeof PrestatairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vie-civile': {
+      id: '/vie-civile'
+      path: '/vie-civile'
+      fullPath: '/vie-civile'
+      preLoaderRoute: typeof VieCivileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccessibiliteInclusionRoute: AccessibiliteInclusionRoute,
   BudgetRoute: BudgetRoute,
   CadranRoute: CadranRoute,
+  ConfianceRoute: ConfianceRoute,
   DecisionsRoute: DecisionsRoute,
+  DesignSystemRoute: DesignSystemRoute,
   EquipeRoute: EquipeRoute,
+  FinancesRoute: FinancesRoute,
+  ManifesteRoute: ManifesteRoute,
   MemoireRoute: MemoireRoute,
   OrganisationRoute: OrganisationRoute,
+  PacteRoute: PacteRoute,
+  PrestatairesRoute: PrestatairesRoute,
+  VieCivileRoute: VieCivileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

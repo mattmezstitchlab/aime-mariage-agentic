@@ -15,8 +15,10 @@ import type {
   SpecialistId,
   SpecialistReport,
   Wedding,
+  Vendor,
 } from "./types.ts";
 import { DOMAIN_IDS, SPECIALIST_IDS } from "./types.ts";
+import { roleSeats } from "./roles.ts";
 
 export const euro = (n: number) =>
   new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(Math.round(n));
@@ -193,10 +195,25 @@ export function assess(w: Wedding, today = new Date()): Assessment {
       specialist: "Planning",
       title: vendor.status === "indisponible" ? `${vendor.role} indisponible` : `${vendor.role} encore non choisi`,
       why: vendor.status === "indisponible" ? "Le prestataire saisi ne peut plus assurer sa mission." : "Aucun prestataire n’est confirmé pour ce rôle.",
-      data: `${vendor.name} · ${vendor.status}.`,
+      data: vendor.suggestion?.reply === "refusée" ? `${vendor.suggestion.proposedName ?? vendor.name} a refusé. Le rôle reste ouvert.` : `${vendor.name} · ${vendor.status}.`,
       consequences: vendor.critical ? "Le jour J ou le contrat dépend de ce rôle." : "Une pièce du projet reste ouverte.",
       solutions: "Chercher un remplaçant, internaliser, ou retirer la mission. La prise de contact reste humaine.",
       next: "Noter la décision et le nom d’une alternative, sans l’engager.",
+    });
+  }
+  const awaiting = w.vendors.map(participationOf).filter((vendor) => vendor.suggestion?.reply === "en attente");
+  if (awaiting.length > 0) {
+    push({
+      id: "vendor-replies",
+      severity: "watch",
+      domain: "prestataires",
+      specialist: "Planning",
+      title: `${awaiting.length} participation${awaiting.length > 1 ? "s" : ""} en attente de réponse`,
+      why: "La flotte a suggéré ces présences. Aucun oui ni non n’est encore noté.",
+      data: awaiting.map((vendor) => `${vendor.suggestion?.proposedName && vendor.name === "À choisir" ? vendor.suggestion.proposedName : vendor.name} · ${vendor.role}`).join(", "),
+      consequences: "Le planning et les contrats liés restent provisoires.",
+      solutions: "Noter la réponse reçue. AIME n’écrit pas au prestataire.",
+      next: "Ouvrir Prestataires, puis valider ou refuser.",
     });
   }
   const overlaps = beatOverlaps(w.timeline);
@@ -274,6 +291,8 @@ export function assess(w: Wedding, today = new Date()): Assessment {
     }
   }
 
+  const roles = roleSeats(w, alerts);
+
   const specialists = Object.fromEntries(SPECIALIST_IDS.map((id) => [id, specialistReport(id, w, { planned, guests, openDecisions, openTasks })])) as Record<
     SpecialistId,
     SpecialistReport
@@ -298,6 +317,7 @@ export function assess(w: Wedding, today = new Date()): Assessment {
     days,
     alerts,
     specialists,
+    roles,
     contradictions,
   };
 }
@@ -609,7 +629,7 @@ export function weddingFromScenario(base: Wedding, result: GenesisResult, id: Sc
   next = {
     ...next,
     id: `w-${id}-${Math.random().toString(36).slice(2, 8)}`,
-    title: "Nouveau mariage",
+    title: "Nouvelle union",
     budgetEnvelope: scenario.budget,
     vision: `${result.source}\n\nScénario ${scenario.title}. ${scenario.note}`,
     place: result.fields.find((f) => f.key === "place")?.value || base.place,
@@ -704,6 +724,43 @@ export function buildCycle(before: Wedding, after: Wedding, reason: string): Cyc
     seen.add(key);
     return true;
   });
+}
+
+export function participationOf(vendor: Vendor): Vendor {
+  if (vendor.suggestion) return vendor;
+  if (vendor.status !== "option" && vendor.status !== "manquant") return vendor;
+  return {
+    ...vendor,
+    suggestion: {
+      by: "flotte",
+      pitch:
+        vendor.status === "option"
+          ? "Option encore ouverte. La flotte demande un oui ou un non, sans écrire au prestataire."
+          : "Poste sans nom confirmé. La suggestion reste ouverte tant qu’une réponse n’est pas notée.",
+      reply: "en attente",
+    },
+  };
+}
+
+export function replyToVendor(w: Wedding, id: string, reply: "acceptée" | "refusée"): Wedding {
+  return {
+    ...w,
+    vendors: w.vendors.map((raw) => {
+      const vendor = participationOf(raw);
+      if (vendor.id !== id || vendor.suggestion?.reply !== "en attente") return raw;
+      const suggestion = vendor.suggestion;
+      if (!suggestion) return raw;
+      if (reply === "acceptée") {
+        const named = suggestion.proposedName && vendor.name === "À choisir" ? suggestion.proposedName : vendor.name;
+        return { ...vendor, name: named, status: "confirmé", suggestion: { ...suggestion, reply } };
+      }
+      return {
+        ...vendor,
+        status: vendor.status === "manquant" ? "manquant" : "indisponible",
+        suggestion: { ...suggestion, reply },
+      };
+    }),
+  };
 }
 
 export function withMemory(before: Wedding, after: Wedding, reason: string, at: string): Wedding {

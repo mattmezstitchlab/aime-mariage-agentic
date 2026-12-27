@@ -24,6 +24,11 @@ Simulations exigées, sans écriture tant qu’elles ne sont pas retenues :
 - prestataire indisponible
 - plan B météo
 
+## Manifeste, pacte, protection
+
+Le manifeste distingue le récit et la source scientifique citée. Le pacte a treize principes et distingue principe éthique, préparation de document et droit publié. Une contrainte interdit de proposer une médiation ou de maintenir le lien. La supervision du président ne contient pas les notes privées. Aucun document de l’outil n’est un acte signé.
+
+
 ## Intelligence générative
 
 Facultative. Consentement explicite. Validation de la réponse. Secours déterministe si le service manque. Aucun appel au chargement de la page.

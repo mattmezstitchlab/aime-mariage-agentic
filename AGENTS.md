@@ -350,3 +350,9 @@ auth/db: OFF by default — sign-in, @/lib/db or migrations ONLY on an accounts 
 never:   build an app for a greeting/number/question; invent imagine_* calls;
          ask the user to run commands; delete or abandon /workspace/startup.sh
 ```
+
+## Produit AIME Mariage
+
+Les règles de ce fichier restent le contrat du bac à sable. Le produit est décrit dans `AGENTS.project.md`, `architecture.md` et `README.md`.
+
+Ne jamais prendre un silence, un regard ou un souffle pour un consentement. Ne jamais calculer une part successorale sans source. Ne jamais déclarer une conformité WCAG ou RGAA sans audit. Le produit se nomme AIME Union. Le mariage reste le nom juridique de la première expérience.

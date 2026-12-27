@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { CalendarDays, Check, ChevronRight, MapPin, Users, Wallet } from "lucide-react";
-import { assess, DOMAIN_LABEL, euro, genesis, mayInvokeModel, deterministicCreation, CREATIVE_KINDS, serializeLibrary } from "@/lib/wedding/engine";
+import { CalendarDays, Check, ChevronRight, MapPin, Store, Users, Wallet } from "lucide-react";
+import { assess, DOMAIN_LABEL, euro, genesis, mayInvokeModel, deterministicCreation, CREATIVE_KINDS, participationOf, serializeLibrary } from "@/lib/wedding/engine";
 import { composeCreation } from "@/lib/wedding/compose.functions";
-import { DOMAIN_IDS, type Creation, type DomainId, type Proposal, type Wedding } from "@/lib/wedding/types";
+import { DOMAIN_IDS, type Creation, type DomainId, type Proposal, type Vendor, type Wedding } from "@/lib/wedding/types";
 import type { Library } from "@/lib/wedding/types";
-import { DOMAIN_ICON } from "./icons";
+import { FleetBoard } from "./Fleet";
 
 const photos = [
   { src: "/images/provence-gallery-main.jpg", alt: "Domaine provençal entouré de jardins" },
@@ -18,6 +18,7 @@ export function ProjectView({ wedding, onPhoto }: { wedding: Wedding; onPhoto: (
   const report = assess(wedding);
   const progress = wedding.tasks.length ? Math.round((wedding.tasks.filter((t) => t.done).length / wedding.tasks.length) * 100) : 0;
   const urgent = report.alerts.filter((a) => a.severity !== "info").slice(0, 3);
+  const pendingVendors = wedding.vendors.map(participationOf).filter((vendor) => vendor.suggestion?.reply === "en attente");
   return (
     <>
       <section className="detail-hero">
@@ -90,6 +91,37 @@ export function ProjectView({ wedding, onPhoto }: { wedding: Wedding; onPhoto: (
           <Feature kicker="INVITÉS" title={`${wedding.guestsTarget} personnes`} detail={`${report.listedGuests} déjà nommées`} icon={<Users size={17} />} href="/organisation" />
           <Feature kicker="PRÉVU · ENGAGÉ" title={euro(report.planned)} detail={`${euro(report.committed)} engagés`} icon={<Wallet size={17} />} href="/budget" />
           <Feature kicker="À TRANCHER" title={wedding.decisions.find((d) => d.status === "À trancher")?.title ?? "Tout est décidé"} detail={`${report.openDecisions} ouvertes`} icon={<Check size={17} />} href="/decisions" />
+          <Feature
+            kicker="PRESTATAIRES"
+            title={`${pendingVendors.length} réponses attendues`}
+            detail={`${wedding.vendors.filter((vendor) => vendor.status === "confirmé").length} déjà confirmés`}
+            icon={<Store size={17} />}
+            href="/prestataires"
+          />
+        </div>
+      </section>
+      <section className="view-section">
+        <div className="section-title-row">
+          <div>
+            <span className="section-kicker">PRESTATAIRES</span>
+            <h2>Participations suggérées par la flotte</h2>
+          </div>
+          <Link className="subtle-link" to="/prestataires">
+            Ouvrir la page <ChevronRight size={15} />
+          </Link>
+        </div>
+        {pendingVendors.length === 0 && <p className="quiet-note">Aucune participation n’attend de réponse.</p>}
+        <div className="task-list">
+          {pendingVendors.map((vendor) => (
+            <div className="task-row" key={vendor.id}>
+              <span className="task-main">
+                <span>
+                  {suggestedName(vendor)} · {vendor.role}
+                </span>
+                <small>{vendor.suggestion?.pitch}</small>
+              </span>
+            </div>
+          ))}
         </div>
       </section>
       <section className="below-grid">
@@ -152,7 +184,7 @@ export function ProjectView({ wedding, onPhoto }: { wedding: Wedding; onPhoto: (
   );
 }
 
-function Feature({ kicker, title, detail, icon, href }: { kicker: string; title: string; detail: string; icon: React.ReactNode; href: "/memoire" | "/organisation" | "/budget" | "/decisions" }) {
+function Feature({ kicker, title, detail, icon, href }: { kicker: string; title: string; detail: string; icon: React.ReactNode; href: "/memoire" | "/organisation" | "/budget" | "/decisions" | "/prestataires" }) {
   return (
     <Link className="feature-card" to={href}>
       <span className="feature-head">
@@ -162,6 +194,91 @@ function Feature({ kicker, title, detail, icon, href }: { kicker: string; title:
       <strong>{title}</strong>
       <span className="feature-detail">{detail}</span>
     </Link>
+  );
+}
+
+function suggestedName(vendor: Vendor) {
+  if (vendor.suggestion?.proposedName && vendor.name === "À choisir") return vendor.suggestion.proposedName;
+  return vendor.name;
+}
+
+export function VendorsView({ wedding, onReply }: { wedding: Wedding; onReply: (id: string, reply: "acceptée" | "refusée") => void }) {
+  const pending = wedding.vendors.map(participationOf).filter((vendor) => vendor.suggestion?.reply === "en attente");
+  const answered = wedding.vendors.map(participationOf).filter((vendor) => vendor.suggestion && vendor.suggestion.reply !== "en attente");
+  const settled = wedding.vendors.filter((vendor) => !vendor.suggestion && vendor.status === "confirmé");
+  return (
+    <>
+      <section className="subpage-heading">
+        <div>
+          <h1>Prestataires</h1>
+          <p>La flotte suggère une participation. Valider ou refuser note la réponse ici. Aucun message n’est envoyé, rien n’est signé ni payé. L’identité reste déclarée, pas vérifiée.</p>
+        </div>
+      </section>
+      <section className="view-section">
+        <span className="section-kicker">EN ATTENTE</span>
+        <h2>À valider ou à refuser</h2>
+        {pending.length === 0 && <p className="quiet-note">Aucune suggestion en attente.</p>}
+        <div className="decision-list">
+          {pending.map((vendor) => (
+            <article className="decision-card" key={vendor.id}>
+              <div className="decision-card-top">
+                <span className="category-tag">{vendor.role}</span>
+                <span className="decision-status pending">
+                  <i />
+                  Suggéré
+                </span>
+              </div>
+              <h2>{suggestedName(vendor)}</h2>
+              <p>{vendor.suggestion?.pitch}</p>
+              <div className="option-line">
+                <span>Créneau</span>
+                <b>
+                  {vendor.from} – {vendor.until} · {euro(vendor.cost)}
+                  {vendor.critical ? " · rôle critique" : ""}
+                </b>
+              </div>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+                <button className="inline-action" type="button" onClick={() => onReply(vendor.id, "acceptée")}>
+                  <Check size={14} /> Valider la participation
+                </button>
+                <button className="inline-action" type="button" onClick={() => onReply(vendor.id, "refusée")}>
+                  Refuser
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="view-section">
+        <span className="section-kicker">RÉPONSES</span>
+        <h2>Déjà notées</h2>
+        {answered.length === 0 && <p className="quiet-note">Pas encore de oui ni de non.</p>}
+        {answered.map((vendor) => (
+          <div className="decision-line" key={vendor.id}>
+            <span className={vendor.suggestion?.reply === "acceptée" ? "status-dot done" : "status-dot pending"} />
+            <span>
+              {vendor.name} · {vendor.role}
+              <small>{vendor.suggestion?.reply === "acceptée" ? "Participation acceptée. Le statut passe à confirmé, sans contrat nouveau." : "Participation refusée. Aucune relance n’est envoyée."}</small>
+            </span>
+          </div>
+        ))}
+      </section>
+      <section className="view-section">
+        <span className="section-kicker">DÉJÀ AU PROJET</span>
+        {settled.length === 0 && <p className="quiet-note">Aucun prestataire confirmé en dehors des suggestions.</p>}
+        {settled.map((vendor) => (
+          <div className="decision-line" key={vendor.id}>
+            <span className="status-dot done" />
+            <span>
+              {vendor.name} · {vendor.role}
+              <small>
+                {vendor.from} – {vendor.until} · {euro(vendor.cost)}
+              </small>
+            </span>
+          </div>
+        ))}
+      </section>
+    </>
   );
 }
 
@@ -504,7 +621,7 @@ export function MemoryView({
       </div>
       {note && <p className="quiet-note">{note}</p>}
       <section className="view-section">
-        <span className="section-kicker">CRÉER UN AUTRE MARIAGE</span>
+        <span className="section-kicker">CRÉER UNE UNION</span>
         <h2>Depuis une phrase</h2>
         <textarea rows={3} value={story} onChange={(e) => setStory(e.target.value)} aria-label="Phrase de départ" style={{ width: "100%", border: "1px solid #e6e6e3", padding: 12, margin: "10px 0" }} />
         <div className="chain">
@@ -590,27 +707,10 @@ export function TeamView({
       <section className="subpage-heading">
         <div>
           <h1>Équipe AIME</h1>
-          <p>Quatre coordinateurs déterministes. L’écriture générative est facultative, jamais automatique.</p>
+          <p>La flotte est déjà en place. Les mariés expriment un souhait. Les agents préparent. Les mariés décident. Personne n’est à recruter.</p>
         </div>
       </section>
-      <section className="feature-grid">
-        {(Object.keys(report.specialists) as (keyof typeof report.specialists)[]).map((id) => {
-          const agent = report.specialists[id];
-          return (
-            <article key={id} className="feature-card">
-              <small>{id}</small>
-              <strong>{agent.finding}</strong>
-              <span className="feature-detail">{agent.evidence}</span>
-              <span className="feature-detail">{agent.suggestion}</span>
-              <span className="feature-detail">Entrées : {agent.inputs}</span>
-              <span className="feature-detail">Sorties : {agent.outputs}</span>
-              <span className="feature-detail">Dépendances : {agent.domains.map((d) => DOMAIN_LABEL[d]).join(", ")}</span>
-              <span className="feature-detail">Permissions : {agent.permissions}</span>
-              <span className="feature-detail">Limites : {agent.limits}</span>
-            </article>
-          );
-        })}
-      </section>
+      <FleetBoard wedding={wedding} />
       <section className="view-section">
         <span className="section-kicker">CRÉATION</span>
         <h2>Une proposition, puis votre validation</h2>

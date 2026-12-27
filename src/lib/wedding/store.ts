@@ -12,6 +12,7 @@ type State = {
   setActive: (id: string) => void;
   setConsent: (consent: boolean) => void;
   patch: (recipe: (w: Wedding) => Wedding, reason: string) => void;
+  patchSilent: (recipe: (w: Wedding) => Wedding) => void;
   applyHypothesis: (hypothesis: Hypothesis, reason: string) => void;
   addCreation: (creation: Creation) => void;
   createScenario: (text: string, id: ScenarioId) => void;
@@ -44,8 +45,11 @@ export const useWedding = create<State>((set, get) => ({
         return;
       }
       const parsed = parseLibrary(raw);
-      if (parsed.ok) set({ library: { ...parsed.library, consent: get().library.consent && parsed.library.consent }, hydrated: true });
-      else set({ hydrated: true });
+      if (parsed.ok) {
+        const demo = demoWedding();
+        const weddings = parsed.library.weddings.map((item) => (item.id === DEMO_ID && !item.agency ? { ...item, agency: demo.agency } : item));
+        set({ library: { ...parsed.library, weddings, consent: get().library.consent && parsed.library.consent }, hydrated: true });
+      } else set({ hydrated: true });
     } catch {
       set({ hydrated: true });
     }
@@ -63,6 +67,13 @@ export const useWedding = create<State>((set, get) => ({
     const after = withMemory(current, recipe(structuredClone(current)), reason, new Date().toISOString());
     commit({ ...library, weddings: library.weddings.map((w) => (w.id === current.id ? after : w)) }, set);
   },
+  patchSilent: (recipe) => {
+    const library = get().library;
+    const current = library.weddings.find((w) => w.id === library.activeId);
+    if (!current) return;
+    const after = recipe(structuredClone(current));
+    commit({ ...library, weddings: library.weddings.map((w) => (w.id === current.id ? after : w)) }, set);
+  },
   applyHypothesis: (hypothesis, reason) => {
     const library = get().library;
     const current = library.weddings.find((w) => w.id === library.activeId);
@@ -77,7 +88,7 @@ export const useWedding = create<State>((set, get) => ({
     const result = genesis(text);
     const base = demoWedding();
     const created = weddingFromScenario(base, result, id);
-    created.title = "Nouveau mariage";
+    created.title = "Nouvelle union";
     const library = get().library;
     commit({ ...library, activeId: created.id, weddings: [created, ...library.weddings] }, set);
   },

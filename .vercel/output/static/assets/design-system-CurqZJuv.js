@@ -1,0 +1,1 @@
+import{t as e}from"./Frame-DC-gWLDy.js";import{r as t}from"./index-DgcOn6Mt.js";var n=t(),r=()=>(0,n.jsx)(e,{view:`design`});export{r as component};

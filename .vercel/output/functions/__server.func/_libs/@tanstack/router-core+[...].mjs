@@ -1,4 +1,153 @@
-import { $ as SerovalMissingPluginError, A as OpaqueReference, At as createInlineCssStyleAsset, Bt as decodePath, Ct as isStream, D as ERROR_CONSTRUCTOR, Dt as serializeString, F as SERIALIZED_ITERATOR_CONSTRUCTOR, Ft as waitForReason, G as SYM_TO_STRING_TAG, H as SYM_ASYNC_ITERATOR, I as SERIALIZED_PROMISE_CONSTRUCTOR, It as _getRenderedMatches, J as SerovalDepthLimitError, L as SERIALIZED_PROMISE_FAILURE, Lt as dehydrateSsrMatchId, M as REFERENCES_KEY, Mt as getStylesheetHref, N as SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR, O as ERROR_CONSTRUCTOR_STRING, P as SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR, R as SERIALIZED_PROMISE_SUCCESS, Rt as createSieveCache, S as ARRAY_BUFFER_CONSTRUCTOR, St as isSequence, T as CONSTANT_STRING, Tt as resolvePlugins, U as SYM_IS_CONCAT_SPREADABLE, Ut as rootRouteId, V as SYMBOL_STRING, W as SYM_ITERATOR, X as SerovalError, Z as SerovalMalformedNodeError, at as SerovalUnsupportedTypeError, bt as getTypedArrayTag, c as createHydrationScripts, et as SerovalParserError, ft as createSequenceFromIterable, gt as getPlainObjectPlugins, ht as getBigIntTypedArrayTag, it as SerovalUnsupportedNodeError, k as INV_SYMBOL_REF, kt as createInlineCssPlaceholderAsset, l as GLOBAL_TSR, lt as TYPED_ARRAY_CONSTRUCTOR_STRING, mt as deserializeString, nt as SerovalSerializationError, ot as Stream, pt as createStream, rt as SerovalStreamOutputError, st as TEMPORAL_TYPE_NAME, tt as SerovalPluginValidationError, ut as createPlugin, w as BIG_INT_TYPED_ARRAY_CONSTRUCTOR_STRING, wt as isWellKnownSymbol, xt as isLiveStream, yt as getReferenceID, z as SERIALIZED_STREAM_CONSTRUCTOR, zt as invariant } from "./react-router+[...].mjs";
+import { $ as SerovalMissingPluginError, A as OpaqueReference, At as createInlineCssStyleAsset, Bt as waitForReason, Ct as isStream, D as ERROR_CONSTRUCTOR, Dt as serializeString, F as SERIALIZED_ITERATOR_CONSTRUCTOR, Ft as createSieveCache, G as SYM_TO_STRING_TAG, H as SYM_ASYNC_ITERATOR, Ht as dehydrateSsrMatchId, I as SERIALIZED_PROMISE_CONSTRUCTOR, It as invariant, J as SerovalDepthLimitError, L as SERIALIZED_PROMISE_FAILURE, Lt as decodePath, M as REFERENCES_KEY, Mt as getStylesheetHref, N as SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR, O as ERROR_CONSTRUCTOR_STRING, P as SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR, R as SERIALIZED_PROMISE_SUCCESS, S as ARRAY_BUFFER_CONSTRUCTOR, St as isSequence, T as CONSTANT_STRING, Tt as resolvePlugins, U as SYM_IS_CONCAT_SPREADABLE, Ut as rootRouteId, V as SYMBOL_STRING, Vt as _getRenderedMatches, W as SYM_ITERATOR, X as SerovalError, Z as SerovalMalformedNodeError, at as SerovalUnsupportedTypeError, b as createHydrationScripts, bt as getTypedArrayTag, et as SerovalParserError, ft as createSequenceFromIterable, gt as getPlainObjectPlugins, ht as getBigIntTypedArrayTag, it as SerovalUnsupportedNodeError, k as INV_SYMBOL_REF, kt as createInlineCssPlaceholderAsset, lt as TYPED_ARRAY_CONSTRUCTOR_STRING, mt as deserializeString, nt as SerovalSerializationError, ot as Stream, pt as createStream, rt as SerovalStreamOutputError, st as TEMPORAL_TYPE_NAME, tt as SerovalPluginValidationError, ut as createPlugin, w as BIG_INT_TYPED_ARRAY_CONSTRUCTOR_STRING, wt as isWellKnownSymbol, x as GLOBAL_TSR, xt as isLiveStream, yt as getReferenceID, z as SERIALIZED_STREAM_CONSTRUCTOR } from "./react-router+[...].mjs";
+// node_modules/cookie-es/dist/index.mjs
+var COOKIE_MAX_AGE_LIMIT = 3456e4;
+var maxAgeRegExp = /^-?\d+$/;
+var _nullProto = /* @__PURE__ */ Object.getPrototypeOf({});
+function parseSetCookie(str, options) {
+	const len = str.length;
+	let _endIdx = len;
+	let eqIdx = -1;
+	for (let i = 0; i < len; i++) {
+		const c = str.charCodeAt(i);
+		if (c === 59) {
+			_endIdx = i;
+			break;
+		}
+		if (c === 61 && eqIdx === -1) eqIdx = i;
+	}
+	if (eqIdx >= _endIdx) eqIdx = -1;
+	const name = eqIdx === -1 ? "" : _trim(str, 0, eqIdx);
+	if (name && name in _nullProto) return void 0;
+	let value = eqIdx === -1 ? _trim(str, 0, _endIdx) : _trim(str, eqIdx + 1, _endIdx);
+	if (!name && !value) return void 0;
+	if (name.length + value.length > 4096) return void 0;
+	if (options?.decode !== false) value = _decode(value, options?.decode);
+	const setCookie = {
+		name,
+		value
+	};
+	let index = _endIdx + 1;
+	while (index < len) {
+		let endIdx = len;
+		let attrEqIdx = -1;
+		for (let i = index; i < len; i++) {
+			const c = str.charCodeAt(i);
+			if (c === 59) {
+				endIdx = i;
+				break;
+			}
+			if (c === 61 && attrEqIdx === -1) attrEqIdx = i;
+		}
+		if (attrEqIdx >= endIdx) attrEqIdx = -1;
+		const attr = attrEqIdx === -1 ? _trim(str, index, endIdx) : _trim(str, index, attrEqIdx);
+		const val = attrEqIdx === -1 ? void 0 : _trim(str, attrEqIdx + 1, endIdx);
+		if (val === void 0 || val.length <= 1024) switch (attr.toLowerCase()) {
+			case "httponly":
+				setCookie.httpOnly = true;
+				break;
+			case "secure":
+				setCookie.secure = true;
+				break;
+			case "partitioned":
+				setCookie.partitioned = true;
+				break;
+			case "domain":
+				if (val) setCookie.domain = (val.charCodeAt(0) === 46 ? val.slice(1) : val).toLowerCase();
+				break;
+			case "path":
+				setCookie.path = val;
+				break;
+			case "max-age":
+				if (val && maxAgeRegExp.test(val)) setCookie.maxAge = Math.min(Number(val), COOKIE_MAX_AGE_LIMIT);
+				break;
+			case "expires": {
+				if (!val) break;
+				const date = new Date(val);
+				if (Number.isFinite(date.valueOf())) {
+					const maxDate = new Date(Date.now() + COOKIE_MAX_AGE_LIMIT * 1e3);
+					setCookie.expires = date > maxDate ? maxDate : date;
+				}
+				break;
+			}
+			case "priority": {
+				if (!val) break;
+				const priority = val.toLowerCase();
+				if (priority === "low" || priority === "medium" || priority === "high") setCookie.priority = priority;
+				break;
+			}
+			case "samesite": {
+				if (!val) break;
+				const sameSite = val.toLowerCase();
+				if (sameSite === "lax" || sameSite === "strict" || sameSite === "none") setCookie.sameSite = sameSite;
+				else setCookie.sameSite = "lax";
+				break;
+			}
+			default: {
+				const attrLower = attr.toLowerCase();
+				if (attrLower && !(attrLower in _nullProto)) setCookie[attrLower] = val;
+			}
+		}
+		index = endIdx + 1;
+	}
+	return setCookie;
+}
+function _trim(str, start, end) {
+	if (start === end) return "";
+	let s = start;
+	let e = end;
+	while (s < e && (str.charCodeAt(s) === 32 || str.charCodeAt(s) === 9)) s++;
+	while (e > s && (str.charCodeAt(e - 1) === 32 || str.charCodeAt(e - 1) === 9)) e--;
+	return str.slice(s, e);
+}
+function _decode(value, decode) {
+	if (!decode && !value.includes("%")) return value;
+	try {
+		return (decode || decodeURIComponent)(value);
+	} catch {
+		return value;
+	}
+}
+function splitSetCookieString(cookiesString) {
+	if (Array.isArray(cookiesString)) return cookiesString.flatMap((c) => splitSetCookieString(c));
+	if (typeof cookiesString !== "string") return [];
+	const cookiesStrings = [];
+	let pos = 0;
+	let start;
+	let ch;
+	let lastComma;
+	let nextStart;
+	let cookiesSeparatorFound;
+	const skipWhitespace = () => {
+		while (pos < cookiesString.length && /\s/.test(cookiesString.charAt(pos))) pos += 1;
+		return pos < cookiesString.length;
+	};
+	const notSpecialChar = () => {
+		ch = cookiesString.charAt(pos);
+		return ch !== "=" && ch !== ";" && ch !== ",";
+	};
+	while (pos < cookiesString.length) {
+		start = pos;
+		cookiesSeparatorFound = false;
+		while (skipWhitespace()) {
+			ch = cookiesString.charAt(pos);
+			if (ch === ",") {
+				lastComma = pos;
+				pos += 1;
+				skipWhitespace();
+				nextStart = pos;
+				while (pos < cookiesString.length && notSpecialChar()) pos += 1;
+				if (pos < cookiesString.length && cookiesString.charAt(pos) === "=") {
+					cookiesSeparatorFound = true;
+					pos = nextStart;
+					cookiesStrings.push(cookiesString.slice(start, lastComma));
+					start = pos;
+				} else pos = lastComma + 1;
+			} else pos += 1;
+		}
+		if (!cookiesSeparatorFound || pos >= cookiesString.length) cookiesStrings.push(cookiesString.slice(start));
+	}
+	return cookiesStrings;
+}
 // node_modules/@tanstack/router-core/dist/esm/ssr/serializer/transformer.js
 /**
 * Create a strongly-typed serialization adapter for SSR hydration.
@@ -2702,155 +2851,6 @@ var RawStream = class {
 		this.hint = options?.hint ?? "binary";
 	}
 };
-// node_modules/cookie-es/dist/index.mjs
-var COOKIE_MAX_AGE_LIMIT = 3456e4;
-var maxAgeRegExp = /^-?\d+$/;
-var _nullProto = /* @__PURE__ */ Object.getPrototypeOf({});
-function parseSetCookie(str, options) {
-	const len = str.length;
-	let _endIdx = len;
-	let eqIdx = -1;
-	for (let i = 0; i < len; i++) {
-		const c = str.charCodeAt(i);
-		if (c === 59) {
-			_endIdx = i;
-			break;
-		}
-		if (c === 61 && eqIdx === -1) eqIdx = i;
-	}
-	if (eqIdx >= _endIdx) eqIdx = -1;
-	const name = eqIdx === -1 ? "" : _trim(str, 0, eqIdx);
-	if (name && name in _nullProto) return void 0;
-	let value = eqIdx === -1 ? _trim(str, 0, _endIdx) : _trim(str, eqIdx + 1, _endIdx);
-	if (!name && !value) return void 0;
-	if (name.length + value.length > 4096) return void 0;
-	if (options?.decode !== false) value = _decode(value, options?.decode);
-	const setCookie = {
-		name,
-		value
-	};
-	let index = _endIdx + 1;
-	while (index < len) {
-		let endIdx = len;
-		let attrEqIdx = -1;
-		for (let i = index; i < len; i++) {
-			const c = str.charCodeAt(i);
-			if (c === 59) {
-				endIdx = i;
-				break;
-			}
-			if (c === 61 && attrEqIdx === -1) attrEqIdx = i;
-		}
-		if (attrEqIdx >= endIdx) attrEqIdx = -1;
-		const attr = attrEqIdx === -1 ? _trim(str, index, endIdx) : _trim(str, index, attrEqIdx);
-		const val = attrEqIdx === -1 ? void 0 : _trim(str, attrEqIdx + 1, endIdx);
-		if (val === void 0 || val.length <= 1024) switch (attr.toLowerCase()) {
-			case "httponly":
-				setCookie.httpOnly = true;
-				break;
-			case "secure":
-				setCookie.secure = true;
-				break;
-			case "partitioned":
-				setCookie.partitioned = true;
-				break;
-			case "domain":
-				if (val) setCookie.domain = (val.charCodeAt(0) === 46 ? val.slice(1) : val).toLowerCase();
-				break;
-			case "path":
-				setCookie.path = val;
-				break;
-			case "max-age":
-				if (val && maxAgeRegExp.test(val)) setCookie.maxAge = Math.min(Number(val), COOKIE_MAX_AGE_LIMIT);
-				break;
-			case "expires": {
-				if (!val) break;
-				const date = new Date(val);
-				if (Number.isFinite(date.valueOf())) {
-					const maxDate = new Date(Date.now() + COOKIE_MAX_AGE_LIMIT * 1e3);
-					setCookie.expires = date > maxDate ? maxDate : date;
-				}
-				break;
-			}
-			case "priority": {
-				if (!val) break;
-				const priority = val.toLowerCase();
-				if (priority === "low" || priority === "medium" || priority === "high") setCookie.priority = priority;
-				break;
-			}
-			case "samesite": {
-				if (!val) break;
-				const sameSite = val.toLowerCase();
-				if (sameSite === "lax" || sameSite === "strict" || sameSite === "none") setCookie.sameSite = sameSite;
-				else setCookie.sameSite = "lax";
-				break;
-			}
-			default: {
-				const attrLower = attr.toLowerCase();
-				if (attrLower && !(attrLower in _nullProto)) setCookie[attrLower] = val;
-			}
-		}
-		index = endIdx + 1;
-	}
-	return setCookie;
-}
-function _trim(str, start, end) {
-	if (start === end) return "";
-	let s = start;
-	let e = end;
-	while (s < e && (str.charCodeAt(s) === 32 || str.charCodeAt(s) === 9)) s++;
-	while (e > s && (str.charCodeAt(e - 1) === 32 || str.charCodeAt(e - 1) === 9)) e--;
-	return str.slice(s, e);
-}
-function _decode(value, decode) {
-	if (!decode && !value.includes("%")) return value;
-	try {
-		return (decode || decodeURIComponent)(value);
-	} catch {
-		return value;
-	}
-}
-function splitSetCookieString(cookiesString) {
-	if (Array.isArray(cookiesString)) return cookiesString.flatMap((c) => splitSetCookieString(c));
-	if (typeof cookiesString !== "string") return [];
-	const cookiesStrings = [];
-	let pos = 0;
-	let start;
-	let ch;
-	let lastComma;
-	let nextStart;
-	let cookiesSeparatorFound;
-	const skipWhitespace = () => {
-		while (pos < cookiesString.length && /\s/.test(cookiesString.charAt(pos))) pos += 1;
-		return pos < cookiesString.length;
-	};
-	const notSpecialChar = () => {
-		ch = cookiesString.charAt(pos);
-		return ch !== "=" && ch !== ";" && ch !== ",";
-	};
-	while (pos < cookiesString.length) {
-		start = pos;
-		cookiesSeparatorFound = false;
-		while (skipWhitespace()) {
-			ch = cookiesString.charAt(pos);
-			if (ch === ",") {
-				lastComma = pos;
-				pos += 1;
-				skipWhitespace();
-				nextStart = pos;
-				while (pos < cookiesString.length && notSpecialChar()) pos += 1;
-				if (pos < cookiesString.length && cookiesString.charAt(pos) === "=") {
-					cookiesSeparatorFound = true;
-					pos = nextStart;
-					cookiesStrings.push(cookiesString.slice(start, lastComma));
-					start = pos;
-				} else pos = lastComma + 1;
-			} else pos += 1;
-		}
-		if (!cookiesSeparatorFound || pos >= cookiesString.length) cookiesStrings.push(cookiesString.slice(start));
-	}
-	return cookiesStrings;
-}
 // node_modules/@tanstack/router-core/dist/esm/ssr/headers.js
 function toHeadersInstance(init) {
 	if (init instanceof Headers) return init;
@@ -3647,4 +3647,4 @@ function getNormalizedURL(url, base) {
 		handledProtocolRelativeURL
 	};
 }
-export { mergeHeaders as a, makeSerovalPlugin as c, assertSerovalJSON as d, constructError as f, defaultSerovalDeserializerPlugins as i, toCrossJSONAsync as l, createSerializationAdapter as m, getNormalizedURL as n, parseSetCookie as o, decodeArrayBuffer as p, createRawStreamRPCPlugin as r, splitSetCookieString as s, attachRouterServerSsrUtils as t, toCrossJSONStream as u };
+export { mergeHeaders as a, toCrossJSONStream as c, decodeArrayBuffer as d, createSerializationAdapter as f, defaultSerovalDeserializerPlugins as i, assertSerovalJSON as l, splitSetCookieString as m, getNormalizedURL as n, makeSerovalPlugin as o, parseSetCookie as p, createRawStreamRPCPlugin as r, toCrossJSONAsync as s, attachRouterServerSsrUtils as t, constructError as u };

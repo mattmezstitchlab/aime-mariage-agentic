@@ -72,6 +72,76 @@ export type GuestParty = {
 
 export type SeatTable = { id: string; name: string; seats: number };
 
+export type MissionState =
+  | "suggestion"
+  | "a_autoriser"
+  | "invitation_envoyee"
+  | "consultee"
+  | "acceptee"
+  | "refusee"
+  | "contre_proposition"
+  | "devis_accepte"
+  | "contractualisee"
+  | "acompte_recu"
+  | "realisee"
+  | "solde_regle"
+  | "cloturee";
+
+export type PayModel = "direct" | "organisateur" | "salaire";
+
+export type InstallmentStatus = "prevue" | "exigee" | "recue" | "remboursee" | "annulee";
+
+export type MoneyKind = "acompte" | "arrhes" | "echeance" | "solde";
+
+export type SchedulePart = { percent: number; offsetDays: number; kind: MoneyKind };
+
+export type Installment = {
+  id: string;
+  due: string;
+  amountCents: number;
+  kind: MoneyKind;
+  status: InstallmentStatus;
+  key: string;
+};
+
+export type Mission = {
+  id: string;
+  providerId: string;
+  role: string;
+  state: MissionState;
+  why: string;
+  missing: string[];
+  priceCents: number;
+  model: PayModel;
+  parts: SchedulePart[];
+  installments: Installment[];
+  founder: boolean;
+  /** Toujours vrai : aucun professionnel réel n’est affirmé. */
+  fictional: true;
+  counterCents?: number;
+  history: { at: string; state: MissionState; note: string }[];
+};
+
+export type AgencyFile = {
+  halted: boolean;
+  missions: Mission[];
+  appliedKeys: string[];
+  reminded: string[];
+  dispute: boolean;
+  /** Reçus fiscaux de don désactivés tant que l’éligibilité n’est pas confirmée. */
+  solidarityFiscal: false;
+};
+
+export type VendorReply = "en attente" | "acceptée" | "refusée";
+
+export type VendorSuggestion = {
+  by: "flotte";
+  pitch: string;
+  reply: VendorReply;
+  /** Nom proposé quand le poste est encore « À choisir ». */
+  proposedName?: string;
+};
+
 export type Vendor = {
   id: string;
   name: string;
@@ -81,6 +151,8 @@ export type Vendor = {
   from: string;
   until: string;
   critical: boolean;
+  /** Participation suggérée par la flotte. Absent : hors file d’attente. */
+  suggestion?: VendorSuggestion;
 };
 
 export type Contract = {
@@ -129,6 +201,22 @@ export type Effect = {
   deltas: { label: string; before: string; after: string }[];
 };
 
+export type CivilPieceStatus = "manquant" | "préparé" | "à confirmer" | "non requis";
+export type CivilPieceKind = "civil" | "contrat_mariage" | "prestataire" | "personnel";
+export type CivilPiece = { id: string; label: string; kind: CivilPieceKind; status: CivilPieceStatus };
+export type RegimeId = "non_indique" | "legal" | "separation" | "amenagee" | "universelle" | "participation";
+export type PrivateConsult = { asked: boolean; violence: boolean };
+export type PrivateSide = { notes: string[]; consult: PrivateConsult | null };
+export type ShareGrant = { id: string; from: "a" | "b"; key: string; revoked: boolean };
+export type CivilFile = {
+  regime: RegimeId;
+  pieces: CivilPiece[];
+  appointment: string;
+  shares: ShareGrant[];
+  a: PrivateSide;
+  b: PrivateSide;
+};
+
 export type Wedding = {
   id: string;
   title: string;
@@ -161,9 +249,15 @@ export type Wedding = {
   souvenirs: NoteItem[];
   timeline: Beat[];
   creations: Creation[];
+  /** Titulaires du comité. Absent : la flotte reprend les titulaires de démonstration. */
+  roles?: { id: string; holder: string }[];
   journal: JournalEntry[];
   calcLog: CalcEntry[];
   lastEffect: Effect | null;
+  /** Dossier d’agence. Absent des archives anciennes : la flotte propose, rien n’est engagé. */
+  agency?: AgencyFile;
+  /** Dossier civil préparatoire. Absent : rien n’est encore indiqué. */
+  civil?: CivilFile;
 };
 
 export type Library = {
@@ -204,6 +298,21 @@ export type SpecialistReport = {
   limits: string;
 };
 
+export type RoleSeat = {
+  id: string;
+  title: string;
+  bench: "bureau" | "commission";
+  specialist: SpecialistId;
+  domains: DomainId[];
+  mandate: string;
+  holder: string;
+  vacant: boolean;
+  finding: string;
+  next: string;
+  permissions: string;
+  limits: string;
+};
+
 export type Assessment = {
   planned: number;
   committed: number;
@@ -223,6 +332,7 @@ export type Assessment = {
   days: number | null;
   alerts: Alert[];
   specialists: Record<SpecialistId, SpecialistReport>;
+  roles: RoleSeat[];
   contradictions: string[];
 };
 

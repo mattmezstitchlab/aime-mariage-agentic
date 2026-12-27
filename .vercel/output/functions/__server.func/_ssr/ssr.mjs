@@ -1,6 +1,6 @@
 import "../_runtime.mjs";
-import { a as mergeHeaders, c as makeSerovalPlugin, i as defaultSerovalDeserializerPlugins, l as toCrossJSONAsync, m as createSerializationAdapter, n as getNormalizedURL, o as parseSetCookie, r as createRawStreamRPCPlugin, s as splitSetCookieString, t as attachRouterServerSsrUtils, u as toCrossJSONStream } from "../_libs/@tanstack/router-core+[...].mjs";
-import { Ft as waitForReason, Gt as parseRedirect, Ht as isPromise, It as _getRenderedMatches, Kt as isNotFound, Mt as getStylesheetHref, Nt as resolveManifestAssetLink, Pt as resolveManifestCssLink, Ut as rootRouteId, Vt as isDangerousProtocol, Wt as isRedirect, a as isSsrResponse, i as disposeSsrResponse, jt as getScriptPreloadAttrs, n as bindSsrResponseToRequest, o as normalizeSsrResponse, p as RouterProvider, qt as require_react, r as defineHandlerCallback, s as stripSsrResponseBody, t as renderRouterToStream, x as require_jsx_runtime, zt as invariant } from "../_libs/@tanstack/react-router+[...].mjs";
+import { a as mergeHeaders, c as toCrossJSONStream, f as createSerializationAdapter, i as defaultSerovalDeserializerPlugins, m as splitSetCookieString, n as getNormalizedURL, o as makeSerovalPlugin, p as parseSetCookie, r as createRawStreamRPCPlugin, s as toCrossJSONAsync, t as attachRouterServerSsrUtils } from "../_libs/@tanstack/router-core+[...].mjs";
+import { Bt as waitForReason, Gt as parseRedirect, It as invariant, Kt as isNotFound, Mt as getStylesheetHref, Nt as resolveManifestAssetLink, Pt as resolveManifestCssLink, Rt as isDangerousProtocol, Ut as rootRouteId, Vt as _getRenderedMatches, Wt as isRedirect, _ as isSsrResponse, f as require_jsx_runtime, g as disposeSsrResponse, h as defineHandlerCallback, i as RouterProvider, jt as getScriptPreloadAttrs, m as bindSsrResponseToRequest, p as require_react, t as renderRouterToStream, v as normalizeSsrResponse, y as stripSsrResponseBody, zt as isPromise } from "../_libs/@tanstack/react-router+[...].mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { t as fromJSON } from "../_libs/seroval.mjs";
 import { n as createServerHistory } from "../_libs/tanstack__history.mjs";
@@ -483,7 +483,7 @@ function getSerializedResponseState() {
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-DOEVya7D.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-BHlKeir6.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -502,10 +502,20 @@ async function getStartManifest(matchedRoutes) {
 		routes: manifestRoutes
 	};
 }
-var manifest = { "56247c8b809d8d0368924e2327101b7fa2a3e24959f05d36ed289beb90a0110d": {
-	functionName: "composeCreation_createServerFn_handler",
-	importer: () => import("./compose.functions-C8NaGFyx.mjs")
-} };
+var manifest = {
+	"56247c8b809d8d0368924e2327101b7fa2a3e24959f05d36ed289beb90a0110d": {
+		functionName: "composeCreation_createServerFn_handler",
+		importer: () => import("./compose.functions-C4cgdIQ3.mjs")
+	},
+	"caa96007c7c69497e3de5cce901ef8d942fcce6da6256edd84e6b8045647d0b0": {
+		functionName: "controlDay_createServerFn_handler",
+		importer: () => import("./access.functions-Cq3IZ79T.mjs")
+	},
+	"f6ae9c650676e7aea258c7c6414e0a0fbc6887efe86184ccc086bf4bff748fd3": {
+		functionName: "authorizeDemo_createServerFn_handler",
+		importer: () => import("./access.functions-Cq3IZ79T.mjs")
+	}
+};
 async function getServerFnById(id, access) {
 	const serverFnInfo = manifest[id];
 	if (!serverFnInfo) throw new Error("Server function info not found for " + id);
@@ -1990,7 +2000,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-LJ23E78Z.mjs"),
+		import("./router-yyJ4hLup.mjs"),
 		import("./start-COmmreO7.mjs"),
 		import("./empty-plugin-adapters-CeyhLWeJ.mjs")
 	]);

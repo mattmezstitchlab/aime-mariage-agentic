@@ -11,8 +11,10 @@ import {
   parseIntent,
   parseLibrary,
   serializeLibrary,
+  replyToVendor,
   simulate,
 } from "./engine.ts";
+import { roleSeats } from "./roles.ts";
 import { demoWedding, freshLibrary } from "./seed.ts";
 import type { Library, Wedding } from "./types.ts";
 
@@ -154,5 +156,35 @@ describe("moteur AIME mariage", () => {
     assert.equal(new Set(keys).size, keys.length);
     assert.equal(cycle[0]?.step, "observer");
     assert.equal(cycle.at(-1)?.step, "memoriser");
+  });
+
+  it("garde les nominations historiques sans exiger un titulaire", () => {
+    const w = demoWedding();
+    const seats = roleSeats(w);
+    assert.equal(seats.find((seat) => seat.id === "secretariat")?.holder, "");
+    assert.equal(seats.find((seat) => seat.id === "tresorerie")?.holder, "Camille");
+    const report = assess(w);
+    assert.equal(report.alerts.some((alert) => alert.id === "role-secretariat"), false);
+    assert.equal(report.alerts.some((alert) => alert.id === "roles-commissions"), false);
+    const other = fixture({ roles: [{ id: "secretariat", holder: "Inès" }] });
+    assert.equal(roleSeats(other).find((seat) => seat.id === "secretariat")?.holder, "Inès");
+    assert.equal(roleSeats(w).find((seat) => seat.id === "secretariat")?.holder, "");
+  });
+
+  it("note l’acceptation ou le refus d’une participation sans écrire au prestataire", () => {
+    const w = demoWedding();
+    assert.ok(assess(w).alerts.some((alert) => alert.id === "vendor-replies"));
+    const accepted = replyToVendor(w, "v2", "acceptée");
+    assert.equal(accepted.vendors.find((vendor) => vendor.id === "v2")?.status, "confirmé");
+    assert.equal(accepted.vendors.find((vendor) => vendor.id === "v2")?.suggestion?.reply, "acceptée");
+    assert.equal(w.vendors.find((vendor) => vendor.id === "v2")?.status, "option");
+    const refused = replyToVendor(w, "v4", "refusée");
+    assert.equal(refused.vendors.find((vendor) => vendor.id === "v4")?.status, "manquant");
+    assert.equal(refused.vendors.find((vendor) => vendor.id === "v4")?.suggestion?.reply, "refusée");
+    assert.equal(refused.vendors.find((vendor) => vendor.id === "v4")?.name, "À choisir");
+    const named = replyToVendor(w, "v4", "acceptée");
+    assert.equal(named.vendors.find((vendor) => vendor.id === "v4")?.name, "Atelier Branche");
+    assert.equal(named.vendors.find((vendor) => vendor.id === "v4")?.status, "confirmé");
+    assert.equal(replyToVendor(named, "v4", "refusée").vendors.find((vendor) => vendor.id === "v4")?.status, "confirmé");
   });
 });
